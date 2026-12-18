@@ -20,7 +20,7 @@ with a one-line warning — never silently green.
 - `read` / `fail-read`: `-e` wrapper doing
   `(read-string (slurp "<test>"))` then printing `READ-OK`.
 
-Clojure 1.12.x jars live in `harness/lib/` (see
+Clojure 1.13.0-alpha11 jars live in `harness/lib/` (see
 `scripts/fetch-clojure-jars.sh`); override with `--jars <dir>`.
 
 ### `clojure-rs`

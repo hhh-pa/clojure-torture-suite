@@ -1,7 +1,8 @@
 #!/bin/sh
 # Fetch JVM Clojure oracle jars into harness/lib/.
-# Pinned coordinates (Clojure 1.12.0 needs spec.alpha + core.specs.alpha),
-# verified against pinned SHA-256 hashes.
+# Pinned coordinates (Clojure 1.13.0-alpha11 declares spec.alpha 0.6.249 and
+# core.specs.alpha 0.6.148-alpha12 in its POM), verified against pinned
+# SHA-256 hashes.
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 LIB="$ROOT/harness/lib"
@@ -36,7 +37,7 @@ fetch() {
   fi
   verify "$jar" "$want"
 }
-fetch clojure 1.12.0 c45333006441a059ea9fdb1341fc6c1f40b921a10dccd82665311e48a0384763
-fetch spec.alpha 0.3.218 67ec898eb55c66a957a55279dd85d1376bb994bd87668b2b0de1eb3b97e8aae0
-fetch core.specs.alpha 0.2.62 06eea8c070bbe45c158567e443439681bc8c46e9123414f81bfa32ba42d6cbc8
+fetch clojure 1.13.0-alpha11 8fa6f204adc5b218c76754c0ebeabf3d5de5b8ea267da999444917a86339780e
+fetch spec.alpha 0.6.249 022d864baa5d943c19ed9d5858f1909a66029ccaf88396e391a5236f6e5c5364
+fetch core.specs.alpha 0.6.148-alpha12 1e26bf7519663e936ee2d5ca9acda918b35fb3350251d577bb7761c8d3815ea5
 ls -la "$LIB"
